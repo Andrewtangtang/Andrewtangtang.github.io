@@ -25,19 +25,32 @@ export type Experience = {
   detail: string;
   bullets?: string[];
   href?: string;
-  papers?: { title: string; venue: string; href?: string; image?: string }[];
+  papers?: { title: string; venue?: string; href?: string; image?: string }[];
   relatedWork?: { label: string; title: string; href: string }[];
 };
 
 export const experiences: Experience[] = [
   {
-    period: "Jun 2026 — Present",
-    role: "Research Intern",
+    period: "Sep 2026 — Present",
+    role: "Research Assistant",
+    org: "NTU Secure System Lab",
+    track: "research",
+    advisor: "Prof. Shih-Wei Li & Prof. Amro Awad (Oxford)",
+    focus: "Arm CCA · CVM live migration",
+    detail: "Characterizing pre-copy live migration of confidential VMs on an Arm CCA prototype across 12 workloads, finding 126% dirty-page retransmission and 3.5×–19× page-export slowdowns from AES-GCM encryption. Identifying that VMM-visible dirty-page traces enable workload fingerprinting, and proposing hardware-assisted prediction, encryption accelerators, and hardware-based obfuscation as architectural directions for high-performance, secure migration.",
+    href: "https://liswei.sh/sslab/",
+    papers: [
+      { title: "Rethinking Live Migration for Confidential VMs: A Performance and Security Perspective" },
+    ],
+  },
+  {
+    period: "Jun — Sep 2026",
+    role: "Mitacs Globalink Research Intern",
     org: "University of Toronto · Computer Engineering Group",
     track: "research",
     advisor: "Prof. Ashvin Goel",
     focus: "Flink autoscaling · Stateful operators",
-    detail: "Apache Flink is a distributed stream-processing system whose Kubernetes autoscaler uses DS2’s performance model and operator-rate estimates to determine parallelism. Building on Justin’s hybrid CPU/memory autoscaling approach for stateful operators and its trial-and-error reconfiguration challenge, we are building a model that directly derives efficient CPU and memory scaling rules at runtime while preserving resource efficiency.",
+    detail: "Integrated the memory-aware autoscaler A4S into Apache Flink and improved its miss-ratio-curve sampling with SHARDS at a 1% cache sampling rate, correcting a 12–15% estimation bias. Traced repeated rescaling stalls to state-migration overhead caused by compute–storage coupling (RocksDB state on local SSDs), shifting the design toward disaggregated state storage.",
     href: "https://www.eecg.utoronto.ca/~ashvin/",
     relatedWork: [
       {
@@ -62,7 +75,7 @@ export const experiences: Experience[] = [
     detail: "Removed the large, attack-surface-heavy Linux network stack from confidential VMs’ Trusted Computing Base (TCB) by delegating network traffic to the host stack. Despite the performance overhead typically introduced by delegation, optimized virtio-vsock communication and leveraged eBPF sockmaps for zero-copy packet redirection in the host kernel, achieving 12.59× higher throughput and up to 10× faster Nginx performance under TLS encryption.",
     href: "https://liswei.sh/sslab/",
     papers: [
-      { title: "Vsock-net: Making Paravirtualized Network I/Os for Linux-based Confidential VMs Safe and Fast", venue: "Preprint, 2026", image: "/vsock-net-architecture.png" },
+      { title: "Vsock-net: Safe and Fast Paravirtualized Network I/O for Confidential VMs", venue: "Under review, 2026", image: "/vsock-net-architecture-paper.png" },
     ],
   },
   {
@@ -151,14 +164,14 @@ export const projects: Project[] = [
     imageFit: "contain",
   },
   {
-    title: "Vsock-net: Making Paravirtualized Network I/Os for Linux-based Confidential VMs Safe and Fast",
-    type: "Preprint, 2026",
+    title: "Vsock-net: Safe and Fast Paravirtualized Network I/O for Confidential VMs",
+    type: "Under review, 2026",
     description: "Removed the large, attack-surface-heavy Linux network stack from confidential VMs’ Trusted Computing Base by delegating network traffic to the host stack, then optimized virtio-vsock and eBPF sockmaps to recover performance.",
     metrics: ["12.59× higher throughput", "Up to 10× faster Nginx under TLS"],
     tags: ["Linux", "Confidential VMs", "eBPF"],
     href: "/research",
     linkLabel: "View research",
-    image: "/vsock-net-architecture.png",
+    image: "/vsock-net-architecture-paper.png",
     imageAlt: "Vsock-net architecture diagram",
     imageFit: "contain",
   },
@@ -216,3 +229,27 @@ export const projects: Project[] = [
 ];
 
 export const skills = ["C++", "Rust", "Python", "Go", "Linux", "eBPF", "DuckDB", "Apache Flink", "Kubernetes", "Redis", "PostgreSQL", "AWS"];
+
+export type Publication = {
+  title: string;
+  authors: string[];
+  venue?: string;
+  pending?: boolean;
+  image?: string;
+  links?: { label: string; href: string }[];
+};
+
+export const publications: Publication[] = [
+  {
+    title: "Vsock-net: Safe and Fast Paravirtualized Network I/O for Confidential VMs",
+    authors: ["Yun-Tang Chang", "Hao-Jung Wei", "Shih-Wei Li"],
+    venue: "arXiv:2612.02371, 2026 · Under review",
+    pending: true,
+    image: "/vsock-net-architecture-paper.png",
+    links: [{ label: "Paper", href: "https://arxiv.org/abs/2612.02371" }],
+  },
+  {
+    title: "Rethinking Live Migration for Confidential VMs: A Performance and Security Perspective",
+    authors: ["Sunho Lee*", "Yun-Tang Chang*", "Thomas Zeng", "Amro Awad", "Shih-Wei Li"],
+  },
+];

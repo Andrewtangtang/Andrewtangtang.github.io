@@ -19,35 +19,35 @@ colors:
   line: "#cdd1c5"
 typography:
   display:
-    fontFamily: '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: '"Hanken Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "clamp(58px, 7vw, 104px)"
     fontWeight: 400
     lineHeight: 0.98
     letterSpacing: "-0.055em"
   headline:
-    fontFamily: '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: '"Hanken Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "clamp(38px, 4vw, 72px)"
     fontWeight: 400
     lineHeight: 1.02
     letterSpacing: "-0.035em"
   title:
-    fontFamily: '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: '"Hanken Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "clamp(25px, 2.6vw, 42px)"
     fontWeight: 400
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontFamily: '"Hanken Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.65
   body-serif:
-    fontFamily: '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: '"Hanken Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    fontFamily: '"Hanken Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "12px"
     fontWeight: 750
     letterSpacing: "0.14em"
@@ -136,9 +136,9 @@ A deliberate reversal used for exactly two places on the site — the Projects s
 
 ## 3. Typography
 
-**Display Font:** "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif
-**Body Font:** Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-**Label Font:** same Inter stack as body, distinguished by size, weight, and uppercase tracking rather than a separate family
+**Display Font:** "Hanken Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+**Body Font:** same Hanken Grotesk stack
+**Label Font:** same Hanken Grotesk stack, distinguished by size, weight, and uppercase tracking rather than a separate family
 
 **Character:** A classic book serif carries every identity moment (names, page titles, section headings) against a plain, highly legible grotesque for everything functional. The pairing reads as "researcher's notebook," not "marketing deck" — confidence comes from restraint, not display-weight bravado.
 
@@ -151,7 +151,7 @@ A deliberate reversal used for exactly two places on the site — the Projects s
 - **Label** (750, 12px, letter-spacing 0.14em, uppercase, sans): Nav items, eyebrow tags, section-heading index numbers, project metadata, button text.
 
 ### Named Rules
-**The Serif-Means-Identity Rule.** Serif type is reserved for names, headings, and long-form prose — never for UI chrome (buttons, nav, labels, metadata). If it's serif, it's meant to be read as content; if it's sans, it's meant to be scanned as interface.
+**One-Family Rule.** The whole site uses Hanken Grotesk (loaded from Google Fonts), matching the compact academic-homepage style the owner chose. Hierarchy comes from size, weight, and uppercase tracking, not from switching families.
 
 ## 4. Elevation
 
@@ -196,7 +196,7 @@ A recurring three-column pattern (index/label — title — optional "view all" 
 - **Do** keep Copper Ember (#b7643e) to hover states, underlines, small labels, and single accent marks — it should never fill a surface.
 - **Do** use Deep Jade Ink (#153f36) as the de facto "black" for headings, borders, and primary UI ink instead of true black.
 - **Do** build hierarchy with hairline borders (1px, Line or Jade Ink) and whitespace, not shadows or radius.
-- **Do** reserve the serif ("Iowan Old Style" stack) for names, headings, and long-form About prose; keep everything functional (nav, buttons, labels, metadata) in the Inter sans stack.
+- **Do** use the single Hanken Grotesk stack everywhere; separate headings from UI chrome with weight and size.
 - **Do** treat the dark "showcase" reversal (Jade Showcase Deep/Surface) as a deliberate, occasional device for Projects and the footer — not a general dark-mode toggle.
 - **Do** number a section only when its content is genuinely sequential (a real timeline), matching PRODUCT.md's rule that numbering must earn its place.
 

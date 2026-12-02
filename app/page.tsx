@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Arrow, ProjectRow, SectionHeading } from "./components";
-import { projects } from "./site-data";
+import { ProjectRow, SectionHeading } from "./components";
+import { projects, publications } from "./site-data";
 
 export const metadata: Metadata = {
-  description: "Research and engineering portfolio by Yun-Tang Chang.",
   alternates: { canonical: "/" },
 };
 
@@ -23,7 +21,7 @@ export default function Home() {
               />
             </figure>
             <div className="hero-name">
-              <h1 id="hero-title">Yun-Tang<br />(Andrew), Chang</h1>
+              <h1 id="hero-title">Yun-Tang (Andrew), Chang</h1>
               <p className="chinese-name" lang="zh-Hant">張昀棠</p>
             </div>
             <p className="hero-role">Computer science &amp; systems research</p>
@@ -45,43 +43,76 @@ export default function Home() {
               </div>
               <div className="about-copy">
                 <p>
-                  I am currently a Computer Science and Information Engineering student at National Cheng Kung University. My work focuses on enhancing system performance while balancing resource-usage trade-offs, including improving network I/O in Confidential Virtual Machines (CVMs), database query optimization, and stateful autoscaling algorithms for streaming data systems.
+                  I am a research assistant at the{" "}
+                  <a href="https://liswei.sh/sslab/" target="_blank" rel="noreferrer">Secure System Lab</a>{" "}
+                  at National Taiwan University (NTU), advised by Prof. Shih-Wei Li. I received my bachelor&apos;s degree in Computer Science and Information Engineering from National Cheng Kung University (NCKU).
                 </p>
                 <p>
-                  I conduct research with the{" "}
-                  <a href="https://liswei.sh/sslab/" target="_blank" rel="noreferrer">Secure System Lab</a>{" "}
-                  at National Taiwan University (NTU), advised by Prof. Shih-Wei Li, and with the Computer Engineering research group in the Department of ECE at the University of Toronto, advised by{" "}
-                  <a href="https://www.eecg.utoronto.ca/~ashvin/" target="_blank" rel="noreferrer">Prof. Ashvin Goel</a>. I also develop open-source DuckDB extensions — including Condition Cache and Table Inspector — with engineer{" "}
-                  <a href="https://github.com/dentiny" target="_blank" rel="noreferrer">Hao Jiang</a>.
+                  My research focuses on building <strong>secure and efficient cloud infrastructure</strong>. My current research addresses network I/O optimization and secure live migration for Confidential Virtual Machines (CVMs). Previously, I worked with{" "}
+                  <a href="https://www.eecg.utoronto.ca/~ashvin/" target="_blank" rel="noreferrer">Prof. Ashvin Goel</a>{" "}
+                  at the University of Toronto on stateful autoscaling for streaming data systems.
+                </p>
+                <p>
+                  Beyond academic research, I am an active DuckDB contributor. Together with{" "}
+                  <a href="https://github.com/dentiny" target="_blank" rel="noreferrer">Hao Jiang</a>, I develop a series of open-source extensions to enhance DuckDB&apos;s cloud analytics capabilities through query optimization, caching, and disaggregated storage.
                 </p>
               </div>
               <div className="about-placeholder-label about-interests-label" id="research-interests">
                 <span>Research interests</span>
               </div>
-              <p className="about-interests-note">
-                My research interests span operating systems, database systems, and data streaming systems. More recently, I have been exploring systems support for AI workloads, particularly scheduling, caching, and resource management for efficient and predictable execution. I am also interested in how these ideas might extend to confidential VMs, where performance, resource efficiency, and isolation must be considered together. I am always open to research, open-source collaboration, and systems engineering opportunities.
-              </p>
+              <div className="about-copy">
+                <p>
+                  I am broadly interested in <strong>cloud systems</strong>, particularly operating systems and data systems. Recently, I have become interested in how emerging AI and agentic workloads motivate new designs for cloud runtimes and secure execution environments.
+                </p>
+                <p>
+                  I am always open to research collaborations, open-source projects, and systems engineering opportunities.
+                </p>
+              </div>
             </div>
+
+        <section className="home-pubs" id="publications" aria-labelledby="publications-title">
+          <div>
+            <div className="section-heading no-index">
+              <h2 id="publications-title">Publications</h2>
+              <small>* equal contribution</small>
+            </div>
+            <ol className="home-pub-list">
+              {publications.map((pub) => (
+                <li className={pub.image ? "home-pub has-image" : "home-pub"} key={pub.title}>
+                  <div>
+                    <p className="home-pub-title">
+                      {pub.links?.[0] ? <a href={pub.links[0].href} target="_blank" rel="noreferrer">{pub.title}</a> : pub.title}
+                    </p>
+                    <p className="home-pub-authors">
+                      {pub.authors.map((author, i) => (
+                        <span key={author}>
+                          {i > 0 && ", "}
+                          {author.startsWith("Yun-Tang Chang") ? <strong>{author}</strong> : author}
+                        </span>
+                      ))}
+                    </p>
+                    {(pub.venue || pub.links) && <div className="home-pub-meta">
+                      {pub.venue && <span className={pub.pending ? "venue pending" : "venue"}>{pub.venue}</span>}
+                      {pub.links?.map((link) => (
+                        <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+                      ))}
+                    </div>}
+                  </div>
+                  {pub.image && <img className="home-pub-image" src={pub.image} alt={`${pub.title} figure`} loading="lazy" />}
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <nav className="quick-links" aria-label="Quick links">
-          <div className="shell quick-links-inner">
-            <Link href="/experience">Experience <Arrow /></Link>
-            <Link href="/writing">Blogs <Arrow /></Link>
-            <Link href="/projects">Projects <Arrow /></Link>
-            <Link href="/research">Research <Arrow /></Link>
-          </div>
-        </nav>
-
-        <section className="section section-projects" id="work">
-          <div className="shell">
+        <section className="home-work" id="work">
             <SectionHeading title="Selected work" href="/projects" linkLabel="View all projects" />
-            <div className="project-list">
-              {projects.slice(0, 2).map((project) => (
+            <div className="project-list all-projects">
+              {projects.filter((project) => project.href !== "/research").slice(0, 2).map((project) => (
                 <ProjectRow key={project.title} project={project} showMetrics={false} />
               ))}
             </div>
+        </section>
           </div>
         </section>
       </main>

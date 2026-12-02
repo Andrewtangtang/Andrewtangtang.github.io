@@ -38,7 +38,7 @@ export default function ExperiencePage() {
                           ) : (
                             <span className="track-paper-title">{paper.title}</span>
                           )}{" "}
-                          <span className="track-paper-venue">({paper.venue})</span>
+                          {paper.venue && <span className="track-paper-venue">({paper.venue})</span>}
                         </li>
                       ))}
                     </ol>
@@ -88,7 +88,7 @@ export default function ExperiencePage() {
                           ) : (
                             <span className="track-paper-title">{paper.title}</span>
                           )}{" "}
-                          <span className="track-paper-venue">({paper.venue})</span>
+                          {paper.venue && <span className="track-paper-venue">({paper.venue})</span>}
                         </li>
                       ))}
                     </ol>

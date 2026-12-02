@@ -20,7 +20,7 @@ export default function ResearchPage() {
             return (
               <article className="pub-item" key={paper.title}>
                 <div className="pub-meta">
-                  <p className="pub-venue">{paper.venue}</p>
+                  {paper.venue && <p className="pub-venue">{paper.venue}</p>}
                   <p className="pub-lab">{experience.org}</p>
                   {paper.image && (
                     <figure className="pub-figure">
