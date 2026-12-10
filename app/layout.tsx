@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s — Yun-Tang Chang",
   },
   description: "Yun-Tang (Andrew) Chang 張昀棠 — systems researcher at NCKU and NTU working on databases (DuckDB), confidential VMs, and stream processing.",
-  verification: { google: "haewJpRk17UbgBSRGS3VYFPk-PmV4z1pRcZPLV8DkeY" },
+  verification: { google: "rUtyQxGtvaKaHAClX1LPeyHVLI-7SnssGm3OJI3KDHw" },
   openGraph: {
     type: "profile",
     title: "Yun-Tang Chang (張昀棠)",
